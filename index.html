@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do App</title>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        .container {
+            width: 350px;
+            margin: 50px auto;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            box-sizing: border-box;
+        }
+
+        #taskList {
+            list-style: none;
+            padding: 0;
+        }
+
+        #taskList li {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        button {
+            margin-left: 5px;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>My To-Do List</h2>
+        <input type="text" id="newTask" placeholder="Add a new task...">
+        <button onclick="addTask()">Add</button>
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        function addTask() {
+            const inputElem = document.getElementById("newTask");
+            const input = inputElem.value.trim();
+            if (input === "") return;
+
+            const taskList = document.getElementById("taskList");
+            const li = document.createElement("li");
+
+            // Buat elemen span untuk teks
+            const span = document.createElement("span");
+            span.textContent = input;
+
+            // Tombol Edit
+            const editBtn = document.createElement("button");
+            editBtn.textContent = "Edit";
+            editBtn.onclick = function() {
+                editTask(li);
+            };
+
+            // Tombol Delete
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "Delete";
+            deleteBtn.onclick = function() {
+                li.remove();
+            };
+
+            li.appendChild(span);
+            li.appendChild(editBtn);
+            li.appendChild(deleteBtn);
+
+            taskList.appendChild(li);
+            inputElem.value = "";
+        }
+
+        function editTask(li) {
+            const currentText = li.querySelector("span").textContent;
+            li.innerHTML = ""; // Kosongkan isi li
+
+            const input = document.createElement("input");
+            input.type = "text";
+            input.value = currentText;
+
+            const saveBtn = document.createElement("button");
+            saveBtn.textContent = "Save";
+            saveBtn.onclick = function() {
+                const newText = input.value.trim();
+                if (newText !== "") {
+                    li.innerHTML = "";
+                    const span = document.createElement("span");
+                    span.textContent = newText;
+
+                    const editBtn = document.createElement("button");
+                    editBtn.textContent = "Edit";
+                    editBtn.onclick = function() {
+                        editTask(li);
+                    };
+
+                    const deleteBtn = document.createElement("button");
+                    deleteBtn.textContent = "Delete";
+                    deleteBtn.onclick = function() {
+                        li.remove();
+                    };
+
+                    li.appendChild(span);
+                    li.appendChild(editBtn);
+                    li.appendChild(deleteBtn);
+                }
+            };
+
+            li.appendChild(input);
+            li.appendChild(saveBtn);
+        }
+    </script>
+
+</body>
+</html>
